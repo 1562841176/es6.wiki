@@ -16,6 +16,7 @@ require(['./content.js'], function (animal) {
     console.log(animal) // a cat
 })
 
+
 ES6的语法（在我用的vue中，就使用的是这个）
 
 `import animal from './content'
@@ -28,3 +29,6 @@ animal这个值可以根据你的喜欢而改变，但是有一个问题就是�
 import { say, type } from './content' 
 常用的还有一种写法
 import * as content from './content' 
+
+
+ES6 模块的设计思路是尽量的静态化，使得编译时能够确定模块的依赖关系，以及输入和输出变量
