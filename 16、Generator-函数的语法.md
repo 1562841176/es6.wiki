@@ -18,4 +18,14 @@ Generator 函数的调用方法与普通函数一样，也是在函数名后面�
 
 Generator 函数是分段执行的，yield表达式是暂停执行的标记，而next方法可以恢复执行。
 
+yield表达式如果用在另一个表达式之中，必须放在圆括号里面
+
+function* demo() {
+  console.log('Hello' + yield); // SyntaxError
+  console.log('Hello' + yield 123); // SyntaxError
+
+  console.log('Hello' + (yield)); // OK
+  console.log('Hello' + (yield 123)); // OK
+}
+
 
