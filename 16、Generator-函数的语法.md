@@ -16,4 +16,6 @@ var hw = helloWorldGenerator();
 
 Generator 函数的调用方法与普通函数一样，也是在函数名后面加上一对圆括号。不同的是，调用 Generator 函数后，该函数并不执行，返回的也不是函数运行结果，而是一个指向内部状态的指针对象，也就是上一章介绍的遍历器对象（Iterator Object）。
 
+Generator 函数是分段执行的，yield表达式是暂停执行的标记，而next方法可以恢复执行。
+
 
