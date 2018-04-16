@@ -57,3 +57,63 @@ import { stat, exists, readFile } from 'fs';
 1.不再需要UMD模块格式了，将来服务器和浏览器都会支持 ES6 模块格式。目前，通过各种工具库，其实已经做到了这一点。
 2.将来浏览器的新 API 就能用模块格式提供，不再必须做成全局变量或者navigator对象的属性。
 3.不再需要对象作为命名空间（比如Math对象），未来这些功能可以通过模块提供。
+
+
+模块功能主要由两个命令构成：export和import。export命令用于规定模块的对外接口，import命令用于输入其他模块提供的功能
+
+一个模块就是一个独立的文件。该文件内部的所有变量，外部无法获取。如果你希望外部能够读取模块内部的某个变量，就必须使用export关键字输出该变量。
+
+export输出的变量就是本来的名字，但是可以使用as关键字重命名
+
+function v1() { ... }
+function v2() { ... }
+
+export {
+  v1 as streamV1,
+  v2 as streamV2,
+  v2 as streamLatestVersion
+};
+
+import命令是编译阶段执行的，在代码运行之前。
+
+如果多次重复执行同一句import语句，那么只会执行一次，而不会执行多次
+
+import 'lodash';
+import 'lodash';
+上面代码加载了两次lodash，但是只会执行一次。
+
+除了指定加载某个输出值，还可以你使用整体加载，即用星号*指定一个对象，所有输出值都可以加载在这个对象上面
+
+// circle.js
+
+export function area(radius) {
+  return Math.PI * radius * radius;
+}
+
+export function circumference(radius) {
+  return 2 * Math.PI * radius;
+}
+
+import * as circle from './circle';
+
+console.log('圆面积：' + circle.area(4));
+console.log('圆周长：' + circle.circumference(14));
+
+export default命令，为模块指定默认输出
+
+
+// 第一组：默认输出
+export default function crc32() { // 输出
+  // ...
+}
+
+import crc32 from 'crc32'; // 输入
+
+// 第二组：正常输出
+export function crc32() { // 输出
+  // ...
+};
+
+import {crc32} from 'crc32'; // 输入
+
+第一组是使用export default时，对应的import语句不需要使用大括号；第二组是不使用export default时，对应的import语句需要使用大括号。
